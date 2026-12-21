@@ -9,7 +9,7 @@ plugins {
     alias(libs.plugins.kotlin.parcelize)
 }
 
-val iq_key: String = gradleLocalProperties(rootDir).getProperty("LOCATION_IQ_KEY")
+val iq_key: String = gradleLocalProperties(rootDir, providers).getProperty("LOCATION_IQ_KEY")
 
 android {
     namespace = "com.asemlab.quakes.data"
@@ -41,6 +41,10 @@ android {
     }
     kotlinOptions {
         jvmTarget = "1.8"
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 }
 
