@@ -114,4 +114,18 @@ class MainActivity : AppCompatActivity() {
             requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
 
     }
+
+//    override fun onResume() {
+//        super.onResume()
+//        with(AdMobUtils) {
+//            pollAndShowAppOpenAd(this@MainActivity, BuildConfig.APP_OPEN_ID)
+//        }
+//    }
+//
+//    override fun onStop() {
+//        if (isChangingConfigurations) {
+//            AdMobUtils.setShowAppOpen(false)
+//        }
+//        super.onStop()
+//    }
 }

@@ -36,6 +36,7 @@ object AdMobUtils {
         val initConfig = InitializationConfig.Builder(BuildConfig.APPLICATION_ADMOB_ID).build()
         MobileAds.initialize(activity, initConfig) {
             startInterstitialPreloading(BuildConfig.INTERSTITIAL_ID)
+            startAppOpenPreloading(BuildConfig.APP_OPEN_ID)
             MobileAds.setUserMutedApp(true)
 //            LogUtils.d(TAG, it.totalLatency)
         }
