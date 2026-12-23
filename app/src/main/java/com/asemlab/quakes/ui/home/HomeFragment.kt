@@ -30,7 +30,6 @@ import com.asemlab.quakes.utils.isConnected
 import com.asemlab.quakes.utils.isNightModeOn
 import com.asemlab.quakes.utils.makeToast
 import com.asemlab.quakes.utils.toTimeString
-import com.blankj.utilcode.util.LogUtils
 import com.google.android.gms.common.api.ResolvableApiException
 import com.google.android.gms.location.CurrentLocationRequest
 import com.google.android.gms.location.LocationRequest
@@ -339,7 +338,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
                                     )
                                 )
                             } catch (e: NullPointerException) {
-                                LogUtils.e("HomeFragment", "${e.message}")
+                                Log.e("HomeFragment", "${e.message}")
                             }
                         }
                     }
