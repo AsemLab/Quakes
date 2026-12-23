@@ -54,17 +54,20 @@ android {
                 "proguard-rules.pro"
             )
             signingConfig = signingConfigs.getByName("release")
+            buildConfigField("String", "APPLICATION_ADMOB_ID", "\"ca-app-pub-8534811027114540~3329472627\"")
             buildConfigField("String", "BANNER_ID", "\"ca-app-pub-8534811027114540/6119287493\"")
             buildConfigField("String", "INTERSTITIAL_ID", "\"ca-app-pub-8534811027114540/6810386782\"")
+            buildConfigField("String", "APP_OPEN_ID", "\"ca-app-pub-8534811027114540/9731597192\"")
 
         }
 
         getByName("debug") {
             isDebuggable = true
             signingConfig = signingConfigs.getByName("release")
+            buildConfigField("String", "APPLICATION_ADMOB_ID", "\"ca-app-pub-8534811027114540~3329472627\"")
             buildConfigField("String", "BANNER_ID", "\"ca-app-pub-3940256099942544/6300978111\"")
             buildConfigField("String", "INTERSTITIAL_ID", "\"ca-app-pub-3940256099942544/1033173712\"")
-
+            buildConfigField("String", "APP_OPEN_ID", "\"ca-app-pub-3940256099942544/9257395921\"")
         }
     }
     compileOptions {
@@ -135,6 +138,6 @@ dependencies {
     implementation(libs.play.services.update)
 
     // Google Ads
-    implementation(libs.play.services.ads)
+    implementation(libs.ads.next.gen)
     implementation(libs.play.services.user.messaging)
 }

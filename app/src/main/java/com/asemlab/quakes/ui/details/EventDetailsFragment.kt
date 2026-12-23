@@ -1,10 +1,8 @@
 package com.asemlab.quakes.ui.details
 
 import android.Manifest
-import android.app.ProgressDialog
 import android.content.pm.PackageManager
 import android.os.Bundle
-import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -17,16 +15,8 @@ import androidx.navigation.fragment.navArgs
 import com.asemlab.quakes.BuildConfig
 import com.asemlab.quakes.R
 import com.asemlab.quakes.databinding.FragmentEventDetailsBinding
+import com.asemlab.quakes.utils.AdMobUtils
 import com.asemlab.quakes.utils.isNightModeOn
-import com.blankj.utilcode.util.LogUtils
-import com.google.android.gms.ads.AdError
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.AdSize
-import com.google.android.gms.ads.AdView
-import com.google.android.gms.ads.FullScreenContentCallback
-import com.google.android.gms.ads.LoadAdError
-import com.google.android.gms.ads.interstitial.InterstitialAd
-import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.android.gms.location.CurrentLocationRequest
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -36,8 +26,6 @@ import com.google.android.gms.maps.SupportMapFragment
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.MapStyleOptions
 import com.google.android.gms.maps.model.MarkerOptions
-import com.google.android.ump.ConsentInformation
-import com.google.android.ump.UserMessagingPlatform
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -47,10 +35,6 @@ class EventDetailsFragment : Fragment(), OnMapReadyCallback {
     private val viewModel by viewModels<EventDetailsViewModel>()
     private val args: EventDetailsFragmentArgs by navArgs()
     private lateinit var binding: FragmentEventDetailsBinding
-    private lateinit var adRequest: AdRequest
-    private var interstitialAd: InterstitialAd? = null
-    private lateinit var bannerAd: AdView
-    private lateinit var consentInformation: ConsentInformation
 
 
     override fun onCreateView(
@@ -64,11 +48,8 @@ class EventDetailsFragment : Fragment(), OnMapReadyCallback {
             backButton.setOnClickListener {
                 findNavController().navigateUp()
             }
-            consentInformation = UserMessagingPlatform.getConsentInformation(requireContext())
-            if (consentInformation.canRequestAds()) {
-                loadBannerAd()
-//                loadInterstitialAd()
-            }
+            loadBannerAd()
+//            loadInterstitialAd()
         }
 
         val mapFragment = childFragmentManager
@@ -78,71 +59,16 @@ class EventDetailsFragment : Fragment(), OnMapReadyCallback {
     }
 
     private fun loadBannerAd() {
-        adRequest = AdRequest.Builder().build()
-        bannerAd = AdView(requireContext()).apply {
-            adUnitId = BuildConfig.BANNER_ID
-            setAdSize(AdSize.BANNER)
-        }
         with(binding.adView) {
+            val bannerAd = AdMobUtils.getBannerAd(requireContext())
             addView(bannerAd)
         }
     }
 
     private fun loadInterstitialAd() {
-        InterstitialAd.load(
-            requireContext(),
-            BuildConfig.INTERSTITIAL_ID,
-            adRequest,
-            object : InterstitialAdLoadCallback() {
-                override fun onAdFailedToLoad(adError: LoadAdError) {
-                    LogUtils.d(adError.toString())
-                    interstitialAd = null
-                }
-
-                override fun onAdLoaded(interstitialAd: InterstitialAd) {
-                    LogUtils.d("Ad was loaded.")
-                    this@EventDetailsFragment.interstitialAd = interstitialAd
-
-                    val dialog = ProgressDialog(requireContext()).apply {
-                        setMessage(getString(R.string.loading_ad))
-                        setCancelable(false)
-                        show()
-                    }
-                    Handler().postDelayed({
-                        dialog.dismiss()
-                        this@EventDetailsFragment.interstitialAd!!.show(requireActivity())
-                    }, 2000)
-                }
-            })
-
-        interstitialAd?.fullScreenContentCallback = object : FullScreenContentCallback() {
-            override fun onAdClicked() {
-                // Called when a click is recorded for an ad.
-                LogUtils.d("Ad was clicked.")
-            }
-
-            override fun onAdDismissedFullScreenContent() {
-                // Called when ad is dismissed.
-                LogUtils.d("Ad dismissed fullscreen content.")
-                interstitialAd = null
-            }
-
-            override fun onAdFailedToShowFullScreenContent(adError: AdError) {
-                // Called when ad fails to show.
-                LogUtils.e("Ad failed to show fullscreen content.")
-                interstitialAd = null
-            }
-
-            override fun onAdImpression() {
-                // Called when an impression is recorded for an ad.
-                LogUtils.d("Ad recorded an impression.")
-            }
-
-            override fun onAdShowedFullScreenContent() {
-                // Called when ad is shown.
-                LogUtils.d("Ad showed fullscreen content.")
-            }
-        }
+        AdMobUtils.pollAndShowInterstitialAd(
+            requireActivity(), BuildConfig.INTERSTITIAL_ID
+        )
     }
 
     override fun onMapReady(googleMap: GoogleMap) {
@@ -196,9 +122,4 @@ class EventDetailsFragment : Fragment(), OnMapReadyCallback {
         compassButton.layoutParams = compRlp
     }
 
-    override fun onResume() {
-        super.onResume()
-        if (::bannerAd.isInitialized)
-            bannerAd.loadAd(adRequest)
-    }
 }
