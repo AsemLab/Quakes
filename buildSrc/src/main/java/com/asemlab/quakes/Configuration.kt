@@ -5,7 +5,7 @@ object Configuration {
   const val minorVersion = 0
   const val patchVersion = 5
   const val targetSdk = 36
-  const val minSdk = 23
+  const val minSdk = 24
   const val majorVersion = 1
   const val versionName = "$majorVersion.$minorVersion.$patchVersion"
   const val versionCode = 8
