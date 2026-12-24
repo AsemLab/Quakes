@@ -208,14 +208,14 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
             lifecycleScope.launch {
                 if (ActivityCompat.checkSelfPermission(
                         requireContext(),
-                        Manifest.permission.ACCESS_FINE_LOCATION
+                        Manifest.permission.ACCESS_COARSE_LOCATION
                     ) != PackageManager.PERMISSION_GRANTED
                 ) {
                     val hasRequested =
                         datastore.hasLocationRequested()
                     if (!hasRequested) {
                         datastore.setLocationRequested(true)
-                        requestPermission.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+                        requestPermission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
                     }
                 } else {
                     datastore.setLocationRequested(false)
@@ -320,7 +320,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         }.addOnSuccessListener { _ ->
             if (ActivityCompat.checkSelfPermission(
                     requireContext(),
-                    Manifest.permission.ACCESS_FINE_LOCATION
+                    Manifest.permission.ACCESS_COARSE_LOCATION
                 ) == PackageManager.PERMISSION_GRANTED
             ) {
                 LocationServices.getFusedLocationProviderClient(requireContext())
