@@ -6,8 +6,7 @@ import java.util.Properties
 @Suppress("DSL_SCOPE_VIOLATION")
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.kapt)
-    alias(libs.plugins.kotlin.plugin)
+    alias(libs.plugins.legacy.kapt)
     alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.hilt.plugin)
     alias(libs.plugins.navigation.safeargs)
@@ -47,7 +46,8 @@ android {
 
     buildTypes {
         getByName("release") {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             isDebuggable = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -109,9 +109,6 @@ dependencies {
 
     //Glide
     implementation(libs.glide)
-    kapt(libs.glide.compiler)
-    implementation(libs.coil)
-    implementation(libs.coil.svg)
 
     // Google Maps
     implementation(libs.play.services.maps)

@@ -7,11 +7,6 @@ import android.widget.TextView
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.drawable.RoundedBitmapDrawableFactory
 import androidx.databinding.BindingAdapter
-import coil.ImageLoader
-import coil.decode.SvgDecoder
-import coil.memory.MemoryCache
-import coil.request.ImageRequest
-import coil.transform.CircleCropTransformation
 import com.asemlab.quakes.R
 import com.asemlab.quakes.model.EarthquakesUI
 import com.bumptech.glide.Glide
@@ -31,7 +26,6 @@ fun ImageView.setCircularSrc(resourceId: Drawable? = null, url: String? = null) 
         } catch (e: FileNotFoundException) {
             Glide.with(this.context).load(R.drawable.ic_globe).circleCrop().into(this)
         }
-//        loadSvg(it)
     }
 
     resourceId?.let {
@@ -42,27 +36,6 @@ fun ImageView.setCircularSrc(resourceId: Drawable? = null, url: String? = null) 
         Glide.with(this.context).load(R.drawable.ic_globe).circleCrop().into(this)
     }
 
-}
-
-fun ImageView.loadSvg(url: String) {
-    val imageLoader = ImageLoader.Builder(this.context)
-        .components {
-            add(SvgDecoder.Factory())
-        }
-        .memoryCache {
-            MemoryCache.Builder(context)
-                .maxSizePercent(0.25)
-                .build()
-        }
-        .build()
-    val request = ImageRequest.Builder(this.context)
-        .data(url)
-        .transformations(CircleCropTransformation())
-        .size(360, 360)
-        .target(this)
-        .build()
-
-    imageLoader.enqueue(request)
 }
 
 @BindingAdapter("formatMagnitude")
