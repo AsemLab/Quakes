@@ -1,0 +1,4 @@
+-keep class com.asemlab.quakes.di.** { *; }
+-keep class com.asemlab.quakes.services.** { *; }
+-keep class com.asemlab.quakes.models.** { *; }
+-keep class com.asemlab.quakes.utils.** { *; }
