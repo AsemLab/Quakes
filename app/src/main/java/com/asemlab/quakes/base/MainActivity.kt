@@ -9,6 +9,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Log
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
@@ -17,17 +18,13 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.asemlab.quakes.BuildConfig
 import com.asemlab.quakes.R
 import com.asemlab.quakes.remote.FirebaseDB
-import com.blankj.utilcode.util.LogUtils
-import com.google.android.gms.ads.MobileAds
+import com.asemlab.quakes.utils.AdMobUtils
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
 import com.google.android.play.core.appupdate.AppUpdateOptions
 import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.UpdateAvailability
-import com.google.android.ump.ConsentDebugSettings
 import com.google.android.ump.ConsentInformation
-import com.google.android.ump.ConsentRequestParameters
-import com.google.android.ump.UserMessagingPlatform
 import com.google.firebase.messaging.FirebaseMessaging
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -68,28 +65,31 @@ class MainActivity : AppCompatActivity() {
         }
         FirebaseDB.getVersion()
         getFCMToken()
-        MobileAds.initialize(this) {}
         checkUpdate()
-        requestAdsConsent()
+        try {
+            AdMobUtils.requestAdsConsent(this)
+        } catch (e: Exception) {
+            Log.e(TAG, "${e.message}")
+        }
         setOrientationLandscape()
     }
 
     private fun getFCMToken() {
         FirebaseMessaging.getInstance().token.addOnCompleteListener(OnCompleteListener { task ->
             if (!task.isSuccessful) {
-                LogUtils.e("Fetching FCM registration token failed", task.exception)
+                Log.e("Fetching FCM registration token failed", task.exception.toString())
                 return@OnCompleteListener
             }
 
             if (BuildConfig.DEBUG)
-                LogUtils.d("FCM Token", task.result)
+                Log.d("FCM Token", task.result)
         })
     }
 
     private val updateResult =
         registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result: ActivityResult ->
             if (result.resultCode != Activity.RESULT_OK) {
-                LogUtils.e("Update flow Cancelled! Result code: " + result.resultCode)
+                Log.e("In-App Update", "Update flow Cancelled! Result code: " + result.resultCode)
             }
         }
 
@@ -109,55 +109,23 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun requestAdsConsent() {
-
-        val debugSettings = ConsentDebugSettings
-            .Builder(this)
-            .setDebugGeography(ConsentDebugSettings.DebugGeography.DEBUG_GEOGRAPHY_EEA)
-            .addTestDeviceHashedId("A2746E7E98645E0A8431F3176065B797") // Emulator
-            .build()
-
-        val params = ConsentRequestParameters
-            .Builder()
-            .setConsentDebugSettings(debugSettings)
-            .setTagForUnderAgeOfConsent(false)
-            .build()
-
-        consentInformation = UserMessagingPlatform.getConsentInformation(this)
-        consentInformation.requestConsentInfoUpdate(
-            this,
-            params,
-            {
-                UserMessagingPlatform.loadAndShowConsentFormIfRequired(
-                    this
-                ) { loadAndShowError ->
-                    // Consent gathering failed.
-                    loadAndShowError?.let {
-                        LogUtils.w(
-                            String.format(
-                                "%s: %s",
-                                loadAndShowError.errorCode,
-                                loadAndShowError.message
-                            )
-                        )
-                    }
-                }
-            },
-            { requestConsentError ->
-                // Consent gathering failed.
-                LogUtils.e(
-                    String.format(
-                        "%s: %s",
-                        requestConsentError.errorCode,
-                        requestConsentError.message
-                    )
-                )
-            })
-    }
-
     private fun setOrientationLandscape() {
         if (!resources.getBoolean(R.bool.portrait_only))
             requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
 
     }
+
+//    override fun onResume() {
+//        super.onResume()
+//        with(AdMobUtils) {
+//            pollAndShowAppOpenAd(this@MainActivity, BuildConfig.APP_OPEN_ID)
+//        }
+//    }
+//
+//    override fun onStop() {
+//        if (isChangingConfigurations) {
+//            AdMobUtils.setShowAppOpen(false)
+//        }
+//        super.onStop()
+//    }
 }
