@@ -9,6 +9,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Log
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
@@ -18,7 +19,6 @@ import com.asemlab.quakes.BuildConfig
 import com.asemlab.quakes.R
 import com.asemlab.quakes.remote.FirebaseDB
 import com.asemlab.quakes.utils.AdMobUtils
-import com.blankj.utilcode.util.LogUtils
 import com.google.android.gms.tasks.OnCompleteListener
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
 import com.google.android.play.core.appupdate.AppUpdateOptions
@@ -69,7 +69,7 @@ class MainActivity : AppCompatActivity() {
         try {
             AdMobUtils.requestAdsConsent(this)
         } catch (e: Exception) {
-            LogUtils.e(TAG, "${e.message}")
+            Log.e(TAG, "${e.message}")
         }
         setOrientationLandscape()
     }
@@ -77,19 +77,19 @@ class MainActivity : AppCompatActivity() {
     private fun getFCMToken() {
         FirebaseMessaging.getInstance().token.addOnCompleteListener(OnCompleteListener { task ->
             if (!task.isSuccessful) {
-                LogUtils.e("Fetching FCM registration token failed", task.exception)
+                Log.e("Fetching FCM registration token failed", task.exception.toString())
                 return@OnCompleteListener
             }
 
             if (BuildConfig.DEBUG)
-                LogUtils.d("FCM Token", task.result)
+                Log.d("FCM Token", task.result)
         })
     }
 
     private val updateResult =
         registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result: ActivityResult ->
             if (result.resultCode != Activity.RESULT_OK) {
-                LogUtils.e("Update flow Cancelled! Result code: " + result.resultCode)
+                Log.e("In-App Update", "Update flow Cancelled! Result code: " + result.resultCode)
             }
         }
 

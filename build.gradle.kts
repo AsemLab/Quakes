@@ -8,7 +8,6 @@ plugins {
     alias(libs.plugins.navigation.safeargs) apply false
     alias(libs.plugins.kotlin.kapt) apply false
     alias(libs.plugins.kotlin.parcelize) apply false
-    alias(libs.plugins.org.jetbrains.kotlin.jvm) apply false
     alias(libs.plugins.firebase.performance) apply false
 
 }

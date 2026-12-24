@@ -2,8 +2,8 @@ package com.asemlab.quakes.utils
 
 import android.app.Activity
 import android.content.Context
+import android.util.Log
 import com.asemlab.quakes.BuildConfig
-import com.blankj.utilcode.util.LogUtils
 import com.google.android.libraries.ads.mobile.sdk.MobileAds
 import com.google.android.libraries.ads.mobile.sdk.appopen.AppOpenAdEventCallback
 import com.google.android.libraries.ads.mobile.sdk.appopen.AppOpenAdPreloader
@@ -38,7 +38,7 @@ object AdMobUtils {
             startInterstitialPreloading(BuildConfig.INTERSTITIAL_ID)
             startAppOpenPreloading(BuildConfig.APP_OPEN_ID)
             MobileAds.setUserMutedApp(true)
-//            LogUtils.d(TAG, it.totalLatency)
+//            Log.d(TAG, it.totalLatency)
         }
     }
 
@@ -53,11 +53,11 @@ object AdMobUtils {
         // The SDK registers the loaded banner on this same view, including refreshed ads.
         adView.loadAd(request, object : AdLoadCallback<SdkBannerAd> {
             override fun onAdFailedToLoad(adError: LoadAdError) {
-                LogUtils.w(TAG, "Banner Ad failed to load", adError.message)
+                Log.w(TAG, "Banner Ad failed to load | ${adError.message}")
             }
 
             override fun onAdLoaded(ad: SdkBannerAd) {
-                LogUtils.d(TAG, "Banner Ad loaded")
+                Log.d(TAG, "Banner Ad loaded")
             }
         })
     }
@@ -72,26 +72,26 @@ object AdMobUtils {
         if (!canRequestAds()) return
         val ad = InterstitialAdPreloader.pollAd(adUnitId)
         if (ad == null) {
-            LogUtils.e(TAG, "Interstitial Ad is not available.")
+            Log.e(TAG, "Interstitial Ad is not available.")
             return
         }
 
-        LogUtils.d(TAG, "Interstitial Ad response info: ${ad.getResponseInfo()}")
+        Log.d(TAG, "Interstitial Ad response info: ${ad.getResponseInfo()}")
 
         ad.adEventCallback =
             object : InterstitialAdEventCallback {
                 override fun onAdFailedToShowFullScreenContent(fullScreenContentError: FullScreenContentError) {
                     super.onAdFailedToShowFullScreenContent(fullScreenContentError)
-                    LogUtils.d(TAG, "Interstitial Ad failed to show fullscreen content.")
+                    Log.d(TAG, "Interstitial Ad failed to show fullscreen content.")
                 }
 
                 override fun onAdShowedFullScreenContent() {
                     super.onAdShowedFullScreenContent()
-                    LogUtils.d(TAG, "Interstitial Ad showed fullscreen content.")
+                    Log.d(TAG, "Interstitial Ad showed fullscreen content.")
                 }
 
                 override fun onAdImpression() {
-                    LogUtils.d(TAG, "Interstitial Ad recorded an impression.")
+                    Log.d(TAG, "Interstitial Ad recorded an impression.")
                 }
             }
         ad.show(activity)
@@ -111,35 +111,35 @@ object AdMobUtils {
 
         val ad = AppOpenAdPreloader.pollAd(adUnitId)
         if (ad == null) {
-            LogUtils.e(TAG, "App Open Ad is not available.")
+            Log.e(TAG, "App Open Ad is not available.")
             return
         }
 
-        LogUtils.d(TAG, "App Open ad response info: ${ad.getResponseInfo()}")
+        Log.d(TAG, "App Open ad response info: ${ad.getResponseInfo()}")
 
         ad.adEventCallback =
             object : AppOpenAdEventCallback {
                 override fun onAdFailedToShowFullScreenContent(fullScreenContentError: FullScreenContentError) {
                     super.onAdFailedToShowFullScreenContent(fullScreenContentError)
-                    LogUtils.d(TAG, "App Open Ad failed to show fullscreen content.")
+                    Log.d(TAG, "App Open Ad failed to show fullscreen content.")
                     isShowingAppOpenAd = false
                     setShowAppOpen(false)
                 }
 
                 override fun onAdShowedFullScreenContent() {
                     super.onAdShowedFullScreenContent()
-                    LogUtils.d(TAG, "App Open Ad showed fullscreen content.")
+                    Log.d(TAG, "App Open Ad showed fullscreen content.")
                     setShowAppOpen(false)
                 }
 
                 override fun onAdImpression() {
                     super.onAdImpression()
-                    LogUtils.d(TAG, "App Open ad recorded an impression.")
+                    Log.d(TAG, "App Open ad recorded an impression.")
                 }
 
                 override fun onAdDismissedFullScreenContent() {
                     super.onAdDismissedFullScreenContent()
-                    LogUtils.d(TAG, "App Open ad dismissed fullscreen content.")
+                    Log.d(TAG, "App Open ad dismissed fullscreen content.")
                     isShowingAppOpenAd = false
                     setShowAppOpen(false)
                 }
@@ -180,7 +180,7 @@ object AdMobUtils {
                     ) { loadAndShowError ->
                         // Consent gathering failed.
                         loadAndShowError?.let {
-                            LogUtils.w(
+                            Log.w(
                                 TAG,
                                 String.format(
                                     "%s: %s",
@@ -197,12 +197,12 @@ object AdMobUtils {
                         }
                     }
                 } catch (e: Exception) {
-                    LogUtils.e(TAG, "${e.message}")
+                    Log.e(TAG, "${e.message}")
                 }
             },
             { requestConsentError ->
                 // Consent gathering failed.
-                LogUtils.e(
+                Log.e(
                     TAG,
                     String.format(
                         "%s: %s",

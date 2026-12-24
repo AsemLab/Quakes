@@ -117,7 +117,6 @@ dependencies {
     implementation(libs.play.services.maps)
     implementation(libs.play.services.location)
     implementation(libs.android.maps.utils)
-    implementation(libs.maps.utils.ktx)
 
     // Splash screen API
     implementation(libs.androidx.core.splashscreen)
@@ -131,8 +130,6 @@ dependencies {
 
     // Pagination
     implementation(libs.androidx.paging.runtime)
-
-    implementation(libs.utilcodex)
 
     // In-App update
     implementation(libs.play.services.update)
