@@ -84,10 +84,9 @@ ads-next-gen = { module = "com.google.android.libraries.ads.mobile.sdk:ads-mobil
 
 [plugins]
 
-kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin-android" }
+legacy-kapt = { id = "com.android.legacy-kapt", version.ref = "agp" }
 kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin-android" }
 android-application = { id = "com.android.application", version.ref = "agp" }
-kotlin-plugin = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin-android" }
 hilt-plugin = { id = "com.google.dagger.hilt.android", version.ref = "hilt-plugin" }
 android-library = { id = "com.android.library", version.ref = "android-library" }
 google-maps = { id = "com.google.android.libraries.mapsplatform.secrets-gradle-plugin", version.ref = "google-maps-plugin" }

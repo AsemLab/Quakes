@@ -6,8 +6,7 @@ import java.util.Properties
 @Suppress("DSL_SCOPE_VIOLATION")
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.kapt)
-    alias(libs.plugins.kotlin.plugin)
+    alias(libs.plugins.legacy.kapt)
     alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.hilt.plugin)
     alias(libs.plugins.navigation.safeargs)

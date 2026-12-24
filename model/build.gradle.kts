@@ -4,9 +4,8 @@ import com.asemlab.quakes.Configuration
 @Suppress("DSL_SCOPE_VIOLATION")
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.plugin)
     alias(libs.plugins.kotlin.parcelize)
-    alias(libs.plugins.kotlin.kapt)
+    alias(libs.plugins.legacy.kapt)
 
 }
 
