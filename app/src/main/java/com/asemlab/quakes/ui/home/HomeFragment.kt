@@ -30,7 +30,6 @@ import com.asemlab.quakes.utils.isConnected
 import com.asemlab.quakes.utils.isNightModeOn
 import com.asemlab.quakes.utils.makeToast
 import com.asemlab.quakes.utils.toTimeString
-import com.blankj.utilcode.util.LogUtils
 import com.google.android.gms.common.api.ResolvableApiException
 import com.google.android.gms.location.CurrentLocationRequest
 import com.google.android.gms.location.LocationRequest
@@ -209,14 +208,14 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
             lifecycleScope.launch {
                 if (ActivityCompat.checkSelfPermission(
                         requireContext(),
-                        Manifest.permission.ACCESS_FINE_LOCATION
+                        Manifest.permission.ACCESS_COARSE_LOCATION
                     ) != PackageManager.PERMISSION_GRANTED
                 ) {
                     val hasRequested =
                         datastore.hasLocationRequested()
                     if (!hasRequested) {
                         datastore.setLocationRequested(true)
-                        requestPermission.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+                        requestPermission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
                     }
                 } else {
                     datastore.setLocationRequested(false)
@@ -321,7 +320,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
         }.addOnSuccessListener { _ ->
             if (ActivityCompat.checkSelfPermission(
                     requireContext(),
-                    Manifest.permission.ACCESS_FINE_LOCATION
+                    Manifest.permission.ACCESS_COARSE_LOCATION
                 ) == PackageManager.PERMISSION_GRANTED
             ) {
                 LocationServices.getFusedLocationProviderClient(requireContext())
@@ -339,7 +338,7 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
                                     )
                                 )
                             } catch (e: NullPointerException) {
-                                LogUtils.e("HomeFragment", "${e.message}")
+                                Log.e("HomeFragment", "${e.message}")
                             }
                         }
                     }

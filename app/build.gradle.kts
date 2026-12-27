@@ -6,8 +6,7 @@ import java.util.Properties
 @Suppress("DSL_SCOPE_VIOLATION")
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.kapt)
-    alias(libs.plugins.kotlin.plugin)
+    alias(libs.plugins.legacy.kapt)
     alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.hilt.plugin)
     alias(libs.plugins.navigation.safeargs)
@@ -47,34 +46,35 @@ android {
 
     buildTypes {
         getByName("release") {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             isDebuggable = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
             signingConfig = signingConfigs.getByName("release")
+            buildConfigField("String", "APPLICATION_ADMOB_ID", "\"ca-app-pub-8534811027114540~3329472627\"")
             buildConfigField("String", "BANNER_ID", "\"ca-app-pub-8534811027114540/6119287493\"")
             buildConfigField("String", "INTERSTITIAL_ID", "\"ca-app-pub-8534811027114540/6810386782\"")
+            buildConfigField("String", "APP_OPEN_ID", "\"ca-app-pub-8534811027114540/9731597192\"")
 
         }
 
         getByName("debug") {
             isDebuggable = true
             signingConfig = signingConfigs.getByName("release")
+            buildConfigField("String", "APPLICATION_ADMOB_ID", "\"ca-app-pub-8534811027114540~3329472627\"")
             buildConfigField("String", "BANNER_ID", "\"ca-app-pub-3940256099942544/6300978111\"")
             buildConfigField("String", "INTERSTITIAL_ID", "\"ca-app-pub-3940256099942544/1033173712\"")
-
+            buildConfigField("String", "APP_OPEN_ID", "\"ca-app-pub-3940256099942544/9257395921\"")
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = "1.8"
-    }
     buildFeatures {
         dataBinding = true
         buildConfig = true
@@ -84,7 +84,6 @@ android {
 dependencies {
     implementation(project(":data"))
 
-    implementation(libs.androidx.legacy.support.v4)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.appcompat)
@@ -110,15 +109,11 @@ dependencies {
 
     //Glide
     implementation(libs.glide)
-    kapt(libs.glide.compiler)
-    implementation(libs.coil)
-    implementation(libs.coil.svg)
 
     // Google Maps
     implementation(libs.play.services.maps)
     implementation(libs.play.services.location)
     implementation(libs.android.maps.utils)
-    implementation(libs.maps.utils.ktx)
 
     // Splash screen API
     implementation(libs.androidx.core.splashscreen)
@@ -133,12 +128,10 @@ dependencies {
     // Pagination
     implementation(libs.androidx.paging.runtime)
 
-    implementation(libs.utilcodex)
-
     // In-App update
     implementation(libs.play.services.update)
 
     // Google Ads
-    implementation(libs.play.services.ads)
+    implementation(libs.ads.next.gen)
     implementation(libs.play.services.user.messaging)
 }
