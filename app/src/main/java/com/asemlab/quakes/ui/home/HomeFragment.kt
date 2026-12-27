@@ -26,10 +26,12 @@ import com.asemlab.quakes.model.EarthquakesUI
 import com.asemlab.quakes.ui.models.MarkerItem
 import com.asemlab.quakes.utils.ColorClusterRenderer
 import com.asemlab.quakes.utils.ENABLE_LOCATION_REQUEST_CODE
+import com.asemlab.quakes.utils.RemoteConfigUtils
 import com.asemlab.quakes.utils.isConnected
 import com.asemlab.quakes.utils.isNightModeOn
 import com.asemlab.quakes.utils.makeToast
 import com.asemlab.quakes.utils.toTimeString
+import com.asemlab.screenbrightness.utils.RemoteConfigKeys
 import com.google.android.gms.common.api.ResolvableApiException
 import com.google.android.gms.location.CurrentLocationRequest
 import com.google.android.gms.location.LocationRequest
@@ -85,6 +87,11 @@ class HomeFragment : BaseFragment(), OnMapReadyCallback {
 
         binding = FragmentHomeBinding.inflate(inflater, container, false)
         datastore = SettingsDatastore.getInstance(requireContext())
+        val forceUpdate = RemoteConfigUtils.getBoolean(RemoteConfigKeys.FORCE_UPDATE)
+
+        if (forceUpdate) {
+            findNavController().navigate(HomeFragmentDirections.actionHomeFragmentToForceUpdateFragment())
+        }
 
         val options = GoogleMapOptions().apply {
             useViewLifecycleInFragment(true)
