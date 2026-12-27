@@ -124,6 +124,7 @@ dependencies {
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.messaging)
     implementation(libs.firebase.perf)
+    implementation(libs.firebase.config)
 
     // Pagination
     implementation(libs.androidx.paging.runtime)

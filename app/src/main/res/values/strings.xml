@@ -29,6 +29,7 @@
     <string name="update_required">Update required</string>
     <string name="update_message">To keep using Quakes, download \n the latest version</string>
     <string name="update_title">Update</string>
+    <string name="force_update_store_hint">Opens in Google Play</string>
     <string name="no_internet_connection">No internet connection</string>
     <string name="no_internet_title">No internet</string>
     <string name="no_internet_message">Please check your connection and try again</string>
