@@ -1,12 +1,12 @@
 package com.asemlab.quakes.database
 
+import android.util.Log
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import com.asemlab.quakes.model.EQSort
 import com.asemlab.quakes.model.EarthquakesUI
 import com.asemlab.quakes.model.findCountryByEventTitle
 import com.asemlab.quakes.remote.repositories.EarthquakeManager
-import com.blankj.utilcode.util.LogUtils
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -26,7 +26,7 @@ class SearchQuakesPagingSource(
         val position = state.anchorPosition ?: return null
         val closestItem = state.closestItemToPosition(position) ?: return null
         val key = closestItem.rowId?.minus(state.config.pageSize / 2) ?: 0
-        LogUtils.d(Integer.max(key.toInt(), 0))
+        Log.d("SearchQuakesPaging", Integer.max(key.toInt(), 0).toString())
         return Integer.max(key.toInt(), 0)
     }
 
@@ -66,7 +66,7 @@ class SearchQuakesPagingSource(
                     nextKey = if (result.isEmpty()) null else position + com.asemlab.quakes.utils.DEFAULT_PAGE_SIZE
                 )
             } catch (e: Exception) {
-                LogUtils.e("SearchQuakesPaging", e.message ?: "")
+                Log.e("SearchQuakesPaging", e.message ?: "")
                 LoadResult.Error(e)
             }
         }.await()

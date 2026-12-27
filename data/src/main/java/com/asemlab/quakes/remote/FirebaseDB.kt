@@ -3,12 +3,11 @@ package com.asemlab.quakes.remote
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import com.asemlab.quakes.data.BuildConfig
+import com.google.firebase.Firebase
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.ValueEventListener
-import com.google.firebase.database.ktx.database
-import com.google.firebase.database.ktx.getValue
-import com.google.firebase.ktx.Firebase
+import com.google.firebase.database.database
 
 object FirebaseDB {
 
@@ -22,7 +21,7 @@ object FirebaseDB {
             override fun onDataChange(dataSnapshot: DataSnapshot) {
                 try {
 
-                    val version = dataSnapshot.getValue<Int>() ?: -1
+                    val version = (dataSnapshot.value ?: -1) as Long
                     forceUpdate.postValue(version > BuildConfig.VERSION_CODE)
                 } catch (e: Exception) {
                     Log.e(TAG, "Failed to convert value. ${e.message}")
